@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baguio Road Trip 2026 | Interactive Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#18212b;--muted:#64748b;--line:#e5eaf0;--bg:#f5f7fa;--accent:#087f8c;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:24px clamp(16px,4vw,42px);background:#102a35;color:#fff}
+header .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9bd5d5;font-weight:700}
+h1{font-size:clamp(25px,4vw,38px);margin:7px 0 8px}
+header p{margin:0;color:#d3e2e8;line-height:1.5}
+.wrap{max-width:1280px;margin:auto;padding:20px clamp(12px,3vw,28px) 40px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.linkbtn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 1px 4px #0f172a18;text-decoration:none;font-size:13px}
+button.active{background:var(--accent);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:16px;align-items:start}
+#map{height:690px;border-radius:16px;overflow:hidden;box-shadow:0 3px 18px #0f172a14;background:#dbeafe}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 3px 18px #0f172a0a}
+.panel h2{font-size:18px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.day{border-top:1px solid var(--line);padding:14px 0}.day:first-of-type{border-top:0}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dayhead h3{margin:0;font-size:15px}.tag{font-size:10px;font-weight:800;letter-spacing:.06em;padding:5px 8px;border-radius:99px;background:#e6f4f4;color:#08616a}
+ol{padding-left:22px;margin:12px 0;color:#344256;font-size:13px;line-height:1.7}
+li{padding-left:3px}.time{color:#718096;font-weight:700;font-size:11px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.actions a{flex:1;text-align:center;min-width:120px}
+.note{background:#fff8e6;border:1px solid #f2dfaa;color:#73551a;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:12px}
+.food{margin-top:16px}.food p{font-size:13px;line-height:1.6;color:#475569}
+footer{font-size:11px;color:#64748b;margin-top:14px;line-height:1.5}
+.leaflet-popup-content{font-family:inherit}.leaflet-popup-content b{font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}#map{height:470px}.panel{order:2}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Private-car itinerary · Philippines</div>
+  <h1>🤓 Baguio Road Trip 2026</h1>
+  <p>December 11–12 · Depart Dagupan Friday at 8:00 AM · Night Market Friday at 9:00 PM</p>
+</header>
+<div class="wrap">
+  <div class="toolbar">
+    <button class="active" data-layer="all">All stops</button>
+    <button data-layer="day1">Day 1 · Friday</button>
+    <button data-layer="day2">Day 2 · Saturday</button>
+    <button data-layer="food">Food stops</button>
+    <a class="linkbtn" href="https://www.google.com/maps/dir/?api=1&origin=Dagupan+City%2C+Pangasinan&destination=Burnham+Park%2C+Baguio&waypoints=Lion%27s+Head%2C+Kennon+Road%7CBell+Church%2C+La+Trinidad%7CValley+of+Colors%2C+La+Trinidad%7CMines+View+Park%2C+Baguio%7CThe+Mansion%2C+Baguio%7CWright+Park%2C+Baguio&travelmode=driving" target="_blank" rel="noopener">Google Maps · Day 1 route ↗</a>
+    <a class="linkbtn" href="https://www.google.com/maps/dir/?api=1&origin=Camp+John+Hay%2C+Baguio&destination=Dagupan+City%2C+Pangasinan&waypoints=Bell+House%2C+Camp+John+Hay%7CCemetery+of+Negativism%2C+Baguio%7CBaguio+Country+Club+Christmas+Village%7CDiplomat+Hotel%2C+Baguio%7CTam-Awan+Village%2C+Baguio&travelmode=driving" target="_blank" rel="noopener">Google Maps · Day 2 route ↗</a>
+  </div>
+  <div class="layout">
+    <div id="map" aria-label="Interactive map of Baguio itinerary"></div>
+    <aside class="panel">
+      <h2>Your trip plan</h2><p class="sub">Tap a marker to see the stop. Use the filters above to declutter the map.</p>
+      <section class="day">
+        <div class="dayhead"><h3>DAY 1 — Friday, Dec 11</h3><span class="tag">8 AM START</span></div>
+        <ol>
+          <li><span class="time">8:00 AM</span> Dagupan City — depart</li>
+          <li><span class="time">~10:00 AM</span> Lion’s Head</li>
+          <li>Bell Church</li><li>Valley of Colors</li>
+          <li>Mines View Park</li><li>Lunch break</li>
+          <li>The Mansion</li><li>Wright Park</li>
+          <li>Baguio Cathedral</li><li>Ili-Likha Artists Village</li>
+          <li>Brewed Cafe</li><li>Session Road & Porta Vaga</li>
+          <li>Burnham Park</li>
+          <li><span class="time">9:00 PM</span> Baguio Night Market</li>
+        </ol>
+        <div class="actions">
+          <a class="linkbtn" href="https://www.google.com/maps/dir/?api=1&origin=Dagupan+City%2C+Pangasinan&destination=Burnham+Park%2C+Baguio&waypoints=Lion%27s+Head%2C+Kennon+Road%7CBell+Church%2C+La+Trinidad%7CValley+of+Colors%2C+La+Trinidad%7CMines+View+Park%2C+Baguio%7CThe+Mansion%2C+Baguio%7CWright+Park%2C+Baguio%7CBaguio+Cathedral%7CIli-Likha+Artists+Village%7CSession+Road%7CPorta+Vaga&travelmode=driving" target="_blank" rel="noopener">Open Day 1 directions ↗</a>
+          <a class="linkbtn" href="https://www.google.com/maps/search/?api=1&query=Baguio+Night+Market" target="_blank" rel="noopener">Night Market ↗</a>
+        </div>
+      </section>
+      <section class="day">
+        <div class="dayhead"><h3>DAY 2 — Saturday, Dec 12</h3><span class="tag">PACKED DAY</span></div>
+        <ol>
+          <li><span class="time">8:00 AM</span> Camp John Hay</li>
+          <li>Bell House</li><li>Cemetery of Negativism</li>
+          <li>Baguio Country Club Christmas Village</li>
+          <li>Lunch</li><li>Diplomat Hotel</li>
+          <li>Tam-awan Village</li>
+          <li><span class="time">~3:30 PM</span> Depart for Dagupan</li>
+        </ol>
+        <div class="actions">
+          <a class="linkbtn" href="https://www.google.com/maps/dir/?api=1&origin=Camp+John+Hay%2C+Baguio&destination=Dagupan+City%2C+Pangasinan&waypoints=Bell+House%2C+Camp+John+Hay%7CCemetery+of+Negativism%2C+Baguio%7CBaguio+Country+Club+Christmas+Village%7CDiplomat+Hotel%2C+Baguio%7CTam-Awan+Village%2C+Baguio&travelmode=driving" target="_blank" rel="noopener">Open Day 2 directions ↗</a>
+        </div>
+      </section>
+      <section class="food">
+        <h3>Food shortlist 🍜</h3>
+        <p>Porta Vaga · Brewed Cafe · Night Market · Kuyangi · Ihmasen · Garlick</p>
+        <p><b>Extra suggestions:</b> Cafe by the Ruins · Good Taste · Oh My Gulay · Hill Station · The Farmer’s Daughter.</p>
+      </section>
+      <div class="note"><b>Heads-up:</b> The plotted lines are visual stop-to-stop guides, not turn-by-turn road geometry. For actual driving navigation, open the Google Maps directions links. Confirm road access, parking, opening hours, and Baguio number-coding restrictions before leaving.</div>
+      <footer>Map tiles © OpenStreetMap contributors · Interactive map requires an internet connection. The marker positions are approximate and are intended for trip overview, not precise navigation.</footer>
+    </aside>
+  </div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([16.414,120.594],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+const stops=[
+{id:'dagupan',name:'Dagupan City · departure',lat:16.043,lon:120.334,day:'day1',time:'Friday · 8:00 AM'},
+{id:'lion',name:'Lion’s Head',lat:16.3978,lon:120.5685,day:'day1'},
+{id:'bellchurch',name:'Bell Church',lat:16.4516,lon:120.5884,day:'day1'},
+{id:'valley',name:'Valley of Colors',lat:16.4545,lon:120.5905,day:'day1'},
+{id:'mines',name:'Mines View Park',lat:16.4196,lon:120.6297,day:'day1'},
+{id:'mansion',name:'The Mansion',lat:16.4108,lon:120.6248,day:'day1'},
+{id:'wright',name:'Wright Park',lat:16.4092,lon:120.6235,day:'day1'},
+{id:'cathedral',name:'Baguio Cathedral',lat:16.4147,lon:120.5948,day:'day1'},
+{id:'ili',name:'Ili-Likha Artists Village',lat:16.4144,lon:120.5961,day:'day1'},
+{id:'brewed',name:'Brewed Cafe · verify branch',lat:16.413,lon:120.596,day:'food'},
+{id:'session',name:'Session Road',lat:16.4148,lon:120.5959,day:'day1'},
+{id:'porta',name:'Porta Vaga',lat:16.4144,lon:120.5938,day:'food'},
+{id:'burnham',name:'Burnham Park',lat:16.4127,lon:120.594,day:'day1'},
+{id:'night',name:'Baguio Night Market · 9:00 PM',lat:16.4141,lon:120.5969,day:'food'},
+{id:'camp',name:'Camp John Hay',lat:16.3974,lon:120.6115,day:'day2'},
+{id:'bellhouse',name:'Bell House',lat:16.3966,lon:120.6113,day:'day2'},
+{id:'cemetery',name:'Cemetery of Negativism',lat:16.3965,lon:120.6112,day:'day2'},
+{id:'christmas',name:'Baguio Country Club Christmas Village',lat:16.3995,lon:120.6158,day:'day2'},
+{id:'diplomat',name:'Diplomat Hotel',lat:16.4057,lon:120.5836,day:'day2'},
+{id:'tamawan',name:'Tam-awan Village',lat:16.4269,lon:120.5869,day:'day2'}
+];
+const colors={day1:'#087f8c',day2:'#2563eb',food:'#d97706'};
+let markers=[];
+stops.forEach(s=>{
+ const marker=L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:colors[s.day]||'#64748b',fillOpacity:1});
+ marker.bindPopup(`<b>${s.name}</b>${s.time?'<br>'+s.time:''}<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+', Baguio, Philippines')}">Open in Google Maps ↗</a>`);
+ marker.addTo(map);markers.push({marker,stop:s});
+});
+const d1=stops.filter(s=>['dagupan','lion','bellchurch','valley','mines','mansion','wright','cathedral','ili','session','porta','burnham','night'].includes(s.id));
+const d2=stops.filter(s=>s.day==='day2');
+const line1=L.polyline(d1.map(s=>[s.lat,s.lon]),{color:colors.day1,weight:4,opacity:.7,dashArray:'7 8'}).addTo(map);
+const line2=L.polyline(d2.map(s=>[s.lat,s.lon]),{color:colors.day2,weight:4,opacity:.8,dashArray:'7 8'}).addTo(map);
+document.querySelectorAll('[data-layer]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-layer]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const mode=btn.dataset.layer;
+ markers.forEach(({marker,stop})=>{
+  const show=mode==='all'||(mode==='day1'&&(stop.day==='day1'||stop.id==='dagupan'))||(mode==='day2'&&stop.day==='day2')||(mode==='food'&&stop.day==='food');
+  if(show){if(!map.hasLayer(marker))marker.addTo(map)}else{if(map.hasLayer(marker))map.removeLayer(marker)}
+ });
+ [line1,line2].forEach(l=>{if(map.hasLayer(l))map.removeLayer(l)});
+ if(mode==='all'||mode==='day1')line1.addTo(map);
+ if(mode==='all'||mode==='day2')line2.addTo(map);
+ if(mode==='food'){const f=markers.filter(x=>x.stop.day==='food').map(x=>[x.stop.lat,x.stop.lon]);if(f.length)map.fitBounds(f,{padding:[35,35]})}
+ else if(mode==='day1')map.fitBounds(d1.map(s=>[s.lat,s.lon]),{padding:[35,35]});
+ else if(mode==='day2')map.fitBounds(d2.map(s=>[s.lat,s.lon]),{padding:[35,35]});
+ else map.fitBounds([...d1,...d2].map(s=>[s.lat,s.lon]),{padding:[35,35]});
+}));
+map.fitBounds([...d1,...d2].map(s=>[s.lat,s.lon]),{padding:[35,35]});
+</script>
+</body>
+</html>
